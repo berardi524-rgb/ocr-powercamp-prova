@@ -144,7 +144,7 @@ img { display: block; width: 100%; }
 @media (max-width: 700px) {
   .topbar { height: 126px; padding: 0 5%; }
   .topbar { grid-template-columns: 46px 1fr 46px; }
-  .wordmark { justify-self: center; width: min(220px, 58vw); height: 115px; }
+  .wordmark { justify-self: center; width: min(240px, 64vw); height: 118px; }
   .topbar-cta { font-size: 0; }
   .topbar-cta span { font-size: 23px; }
   .site-menu { padding: 100px 8%; }
