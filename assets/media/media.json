@@ -7,6 +7,6 @@
   "circolo": { "foto": ["01.jpg"], "video": [] },
   "altro": { "foto": [], "video": [] },
   "eventi": { "foto": [], "video": [] },
-  "partner": { "foto": [], "video": [] },
+  "partner": { "foto": ["01.jpeg", "02.jpg", "03.PNG"], "video": [] },
   "contatti": { "foto": [], "video": [] }
 }
