@@ -219,3 +219,96 @@ document.querySelectorAll(".discipline-panel").forEach((panel) => {
   panel._stopCarousel = stopCarousel;
   showSlide(0);
 });
+
+async function loadLocalMediaMap() {
+  try {
+    const response = await fetch("assets/media/media.json", { cache: "no-store" });
+    if (!response.ok) return null;
+    return await response.json();
+  } catch (_) {
+    return null;
+  }
+}
+
+async function checkLocalImage(path, image) {
+  try {
+    const response = await fetch(path, { method: "HEAD", cache: "no-store" });
+    if (response.ok) image.src = path;
+  } catch (_) {}
+}
+
+async function applyLocalMedia() {
+  const map = await loadLocalMediaMap();
+  if (!map) return;
+
+  ["ocr", "od", "kids", "circolo", "altro"].forEach((discipline) => {
+    const panel = document.querySelector(`#panel-${discipline}`);
+    if (!panel) return;
+
+    const photoList = map[discipline]?.foto || [];
+    const images = panel.querySelectorAll(".panel-media-track figure img");
+
+    photoList.forEach((fileName, index) => {
+      if (images[index]) {
+        checkLocalImage(`assets/media/${discipline}/foto/${fileName}`, images[index]);
+      }
+    });
+  });
+
+  const hero = document.querySelector(".hero-image");
+  if (hero && map.copertina?.foto?.[0]) {
+    const heroImage = `assets/media/copertina/foto/${map.copertina.foto[0]}`;
+    fetch(heroImage, { method: "HEAD", cache: "no-store" }).then((response) => {
+      if (response.ok) {
+        hero.style.backgroundImage = `linear-gradient(90deg, #090a0ae8 0%, #090a0a9c 47%, #090a0a28 100%), linear-gradient(0deg, #101112 0%, transparent 42%), url('${heroImage}')`;
+      }
+    }).catch(() => {});
+  }
+
+  const partnerCards = document.querySelectorAll(".partner-card");
+  (map.partner?.foto || []).forEach((fileName, index) => {
+    if (!partnerCards[index]) return;
+
+    let image = partnerCards[index].querySelector("img");
+    if (!image) {
+      image = document.createElement("img");
+      partnerCards[index].prepend(image);
+    }
+
+    checkLocalImage(`assets/media/partner/foto/${fileName}`, image);
+  });
+}
+
+async function applyLocalVideos() {
+  const map = await loadLocalMediaMap();
+  if (!map) return;
+
+  ["ocr", "od", "kids"].forEach((discipline) => {
+    const panel = document.querySelector(`#panel-${discipline}`);
+    if (!panel) return;
+
+    const placeholder = panel.querySelector(".media-placeholder");
+    const videos = map[discipline]?.video || [];
+    if (!placeholder || !videos.length) return;
+
+    const videoPath = `assets/media/${discipline}/video/${videos[0]}`;
+    fetch(videoPath, { method: "HEAD", cache: "no-store" }).then((response) => {
+      if (!response.ok) return;
+
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.muted = true;
+      video.src = videoPath;
+
+      placeholder.innerHTML = "";
+      placeholder.appendChild(video);
+      placeholder.classList.remove("media-placeholder");
+      placeholder.classList.add("media-video");
+    }).catch(() => {});
+  });
+}
+
+applyLocalMedia();
+applyLocalVideos();

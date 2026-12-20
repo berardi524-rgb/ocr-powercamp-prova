@@ -307,3 +307,6 @@ img { display: block; width: 100%; }
   .panel-media-track { height: 210px; }
   .panel-media-track figure { height: 210px; }
 }
+
+.panel-media-track figure.media-video { background: #080909; }
+.panel-media-track figure.media-video video { width: 100%; height: 100%; display: block; object-fit: cover; background: #080909; }
