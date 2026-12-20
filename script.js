@@ -156,6 +156,7 @@ document.querySelectorAll(".discipline-open").forEach((button) => {
     const isOpen = !target.hidden;
     document.querySelectorAll(".discipline-panel").forEach((panel) => {
       panel.hidden = true;
+      panel._stopCarousel?.();
     });
     document.querySelectorAll(".discipline-open").forEach((item) => {
       item.setAttribute("aria-expanded", "false");
@@ -164,6 +165,7 @@ document.querySelectorAll(".discipline-open").forEach((button) => {
     if (!isOpen) {
       target.hidden = false;
       button.setAttribute("aria-expanded", "true");
+      target._startCarousel?.();
       target.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   });
@@ -172,10 +174,48 @@ document.querySelectorAll(".discipline-open").forEach((button) => {
 document.querySelectorAll(".panel-close").forEach((button) => {
   button.addEventListener("click", () => {
     const panel = button.closest(".discipline-panel");
+    panel._stopCarousel?.();
     panel.hidden = true;
     const discipline = panel.id.replace("panel-", "");
     const opener = document.querySelector(`[data-discipline="${discipline}"]`);
     opener?.setAttribute("aria-expanded", "false");
     opener?.focus();
   });
+});
+
+document.querySelectorAll(".discipline-panel").forEach((panel) => {
+  const mediaTrack = panel.querySelector(".panel-media-track");
+  if (!mediaTrack) return;
+
+  const slides = [...mediaTrack.querySelectorAll("figure")];
+  if (!slides.length) return;
+
+  let currentSlide = 0;
+  let timer = null;
+
+  function showSlide(index) {
+    slides.forEach((slide, slideIndex) => {
+      slide.classList.toggle("is-active", slideIndex === index);
+    });
+  }
+
+  function stopCarousel() {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+  }
+
+  function startCarousel() {
+    stopCarousel();
+    showSlide(currentSlide);
+    if (slides.length > 1) {
+      timer = window.setInterval(() => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }, 5000);
+    }
+  }
+
+  panel._startCarousel = startCarousel;
+  panel._stopCarousel = stopCarousel;
+  showSlide(0);
 });
