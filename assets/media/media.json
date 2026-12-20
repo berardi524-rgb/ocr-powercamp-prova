@@ -1,0 +1,12 @@
+{
+  "copertina": { "foto": ["01.jpg", "02.jpg"], "video": ["01.mp4"] },
+  "chi-siamo": { "foto": ["01.jpg", "02.jpg"], "video": ["01.mp4"] },
+  "ocr": { "foto": ["01.jpg", "02.jpg"], "video": ["01.mp4"] },
+  "od": { "foto": ["01.jpg", "02.jpg"], "video": ["01.mp4", "02.mp4"] },
+  "kids": { "foto": ["01.jpg", "02.jpg"], "video": ["01.mp4", "02.mp4", "03.mp4"] },
+  "circolo": { "foto": ["01.jpg", "02.jpg"], "video": ["01.mp4"] },
+  "altro": { "foto": ["01.jpg", "02.jpg"], "video": ["01.mp4"] },
+  "eventi": { "foto": ["01.jpg", "02.jpg"], "video": ["01.mp4"] },
+  "partner": { "foto": ["01.jpg", "02.jpg", "03.jpg", "04.jpg"], "video": [] },
+  "contatti": { "foto": ["01.jpg"], "video": [] }
+}
