@@ -147,3 +147,35 @@ document.querySelectorAll("a[data-external-url]").forEach((link) => {
     }
   });
 });
+
+document.querySelectorAll(".discipline-open").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = document.querySelector(`#${button.dataset.discipline ? `panel-${button.dataset.discipline}` : ""}`);
+    if (!target) return;
+
+    const isOpen = !target.hidden;
+    document.querySelectorAll(".discipline-panel").forEach((panel) => {
+      panel.hidden = true;
+    });
+    document.querySelectorAll(".discipline-open").forEach((item) => {
+      item.setAttribute("aria-expanded", "false");
+    });
+
+    if (!isOpen) {
+      target.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  });
+});
+
+document.querySelectorAll(".panel-close").forEach((button) => {
+  button.addEventListener("click", () => {
+    const panel = button.closest(".discipline-panel");
+    panel.hidden = true;
+    const discipline = panel.id.replace("panel-", "");
+    const opener = document.querySelector(`[data-discipline="${discipline}"]`);
+    opener?.setAttribute("aria-expanded", "false");
+    opener?.focus();
+  });
+});
