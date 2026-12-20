@@ -28,8 +28,12 @@ img { display: block; width: 100%; }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(8px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-8px) rotate(-45deg); }
-.wordmark { width: 260px; height: 136px; display: block; overflow: hidden; background: #000; }
-.wordmark img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.wordmark { width: auto; height: auto; }
+.wordmark img { display: none; }
+.wordmark-main { display: block; color: var(--red); font: 64px/.74 var(--brush); letter-spacing: 0; transform: skew(-9deg); }
+.wordmark-main { font-size: 52px; }
+.wordmark-sub { display: block; margin-top: 8px; color: var(--paper); font: 700 11px/1 var(--display); letter-spacing: 3px; }
+.wordmark-sub { font-size: 9px; }
 .topbar-cta { justify-self: end; font: 700 12px var(--display); letter-spacing: 1.5px; }
 .topbar-cta span { margin-left: 10px; color: var(--blue); font-size: 18px; }
 .site-menu { position: fixed; z-index: 9; inset: 0; display: grid; align-items: center; padding: 100px 12%; background: var(--red); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
@@ -137,6 +141,12 @@ img { display: block; width: 100%; }
 .footer-mark span { display: block; margin-top: 6px; font: 700 9px var(--display); letter-spacing: 2px; }
 .contact footer > span { color: #ffffffb2; }
 .contact footer > a:last-child { font-size: 10px; }
+.footer-identity { min-width: 170px; }
+.footer-identity { width: 100%; }
+.footer-legal { display: grid; grid-template-columns: repeat(2, minmax(150px, auto)); gap: 3px 18px; max-width: 720px; color: #ffffffc2; font: 500 9px/1.35 var(--display); }
+.footer-legal strong { grid-column: 1/-1; color: #fff; font-size: 10px; letter-spacing: 1px; }
+.footer-legal a { color: #ffffffc2; }
+.footer-legal { grid-template-columns: 1fr; gap: 2px; width: 100%; }
 .cookie-banner { position: fixed; z-index: 100; inset: 0; display: grid; align-items: end; background: #090a0ab8; backdrop-filter: blur(8px); }
 .cookie-banner[hidden] { display: none; }
 .cookie-panel { width: 100%; padding: 28px max(7.5%, calc((100% - 1120px)/2)); background: #111314; border-top: 3px solid var(--red); }
