@@ -295,3 +295,16 @@ img { display: block; width: 100%; }
   .footer-main-data { max-width: 100%; font-size: 14px; }
   .footer-main-data strong { font-size: 17px; }
 }
+
+.panel-description h4,.panel-media h4 { margin: 22px 0 8px; color: #777; font: 700 10px var(--display); letter-spacing: 2px; }
+.panel-media-track { display: grid; grid-auto-flow: column; grid-auto-columns: 230px; gap: 10px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.panel-media-track figure { position: relative; height: 180px; margin: 0; overflow: hidden; scroll-snap-align: start; background: #282a2a; }
+.panel-media-track figure img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72); }
+.panel-media-track figcaption { position: absolute; right: 12px; bottom: 10px; left: 12px; color: #fff; font: 700 9px var(--display); letter-spacing: 1px; }
+.panel-media-track .media-placeholder { display: grid; place-items: center; align-content: center; gap: 8px; background: #17191a; color: #fff; text-align: center; }
+.media-placeholder span { color: var(--blue); font: 800 16px var(--display); }
+.media-placeholder strong { color: #ffffff99; font: 700 9px var(--display); letter-spacing: 1px; }
+@media (max-width: 700px) {
+  .panel-media-track { grid-auto-columns: 78%; }
+  .panel-media-track figure { height: 210px; }
+}
