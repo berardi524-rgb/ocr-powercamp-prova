@@ -187,9 +187,7 @@ document.querySelectorAll(".discipline-panel").forEach((panel) => {
   const mediaTrack = panel.querySelector(".panel-media-track");
   if (!mediaTrack) return;
 
-  const slides = [...mediaTrack.querySelectorAll("figure")];
-  if (!slides.length) return;
-
+  let slides = [...mediaTrack.querySelectorAll("figure")];
   let currentSlide = 0;
   let timer = null;
 
@@ -215,8 +213,15 @@ document.querySelectorAll(".discipline-panel").forEach((panel) => {
     }
   }
 
+  function refreshCarousel(nextSlides) {
+    slides = nextSlides;
+    if (currentSlide >= slides.length) currentSlide = 0;
+    showSlide(currentSlide);
+  }
+
   panel._startCarousel = startCarousel;
   panel._stopCarousel = stopCarousel;
+  panel._refreshCarousel = refreshCarousel;
   showSlide(0);
 });
 
@@ -247,7 +252,6 @@ async function applyLocalMedia() {
 
     const photoList = map[discipline]?.foto || [];
     const images = panel.querySelectorAll(".panel-media-track figure img");
-
     photoList.forEach((fileName, index) => {
       if (images[index]) {
         checkLocalImage(`assets/media/${discipline}/foto/${fileName}`, images[index]);
@@ -274,7 +278,6 @@ async function applyLocalMedia() {
       image = document.createElement("img");
       partnerCards[index].prepend(image);
     }
-
     checkLocalImage(`assets/media/partner/foto/${fileName}`, image);
   });
 }
@@ -283,30 +286,42 @@ async function applyLocalVideos() {
   const map = await loadLocalMediaMap();
   if (!map) return;
 
-  ["ocr", "od", "kids"].forEach((discipline) => {
+  ["ocr", "od", "kids", "circolo", "altro"].forEach((discipline) => {
     const panel = document.querySelector(`#panel-${discipline}`);
     if (!panel) return;
 
+    const track = panel.querySelector(".panel-media-track");
     const placeholder = panel.querySelector(".media-placeholder");
     const videos = map[discipline]?.video || [];
-    if (!placeholder || !videos.length) return;
+    if (!track || !videos.length) return;
 
-    const videoPath = `assets/media/${discipline}/video/${videos[0]}`;
-    fetch(videoPath, { method: "HEAD", cache: "no-store" }).then((response) => {
-      if (!response.ok) return;
+    videos.forEach((fileName, index) => {
+      const videoPath = `assets/media/${discipline}/video/${fileName}`;
+      fetch(videoPath, { method: "HEAD", cache: "no-store" }).then((response) => {
+        if (!response.ok) return;
 
-      const video = document.createElement("video");
-      video.controls = true;
-      video.playsInline = true;
-      video.preload = "metadata";
-      video.muted = true;
-      video.src = videoPath;
+        const video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.muted = true;
+        video.src = videoPath;
 
-      placeholder.innerHTML = "";
-      placeholder.appendChild(video);
-      placeholder.classList.remove("media-placeholder");
-      placeholder.classList.add("media-video");
-    }).catch(() => {});
+        if (index === 0 && placeholder) {
+          placeholder.innerHTML = "";
+          placeholder.appendChild(video);
+          placeholder.classList.remove("media-placeholder");
+          placeholder.classList.add("media-video");
+        } else {
+          const figure = document.createElement("figure");
+          figure.className = "media-video";
+          figure.appendChild(video);
+          track.appendChild(figure);
+        }
+
+        panel._refreshCarousel?.([...track.querySelectorAll("figure")]);
+      }).catch(() => {});
+    });
   });
 }
 
