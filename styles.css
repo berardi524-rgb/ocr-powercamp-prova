@@ -185,6 +185,25 @@ img { display: block; width: 100%; }
 .contact-details p span { display: block; margin-bottom: 7px; color: #ffffff99; font: 700 9px var(--display); letter-spacing: 2px; }
 .contact-details p a { font: 800 16px var(--display); }
 
+.discipline-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 58px; }
+.discipline-card { height: 180px; }
+.discipline-card > a { height: 180px; display: grid; align-items: stretch; }
+.discipline-image { height: 180px; }
+.discipline-image img { width: 100%; height: 100%; }
+.discipline-copy { padding: 16px; }
+.discipline-copy h3 { font-size: 26px; }
+.discipline-copy p { font-size: 13px; }
+.discipline-detail { min-height: 390px; padding: 70px 7%; }
+.discipline-detail h2 { font-size: clamp(58px, 16vw, 88px); }
+@media (min-width: 701px) {
+  .wordmark { width: 235px; height: 94px; display: block; background: transparent; }
+  .wordmark img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .discipline-card > a { grid-template-columns: 180px 1fr; min-height: 180px; }
+  .discipline-image { min-height: 180px; }
+  .discipline-copy { padding: 22px; }
+  .discipline-copy h3 { font-size: 34px; }
+  .discipline-copy p { font-size: 16px; }
+}
 @media (max-width: 700px) {
   .topbar { height: 126px; padding: 0 5%; }
   .topbar { grid-template-columns: 46px 1fr 46px; }
@@ -235,13 +254,13 @@ img { display: block; width: 100%; }
   .contact > p { font-size: 16px; }
   .contact footer { min-height: 84px; flex-wrap: wrap; margin-top: 75px; padding: 17px 0; }
   .contact footer > span { display: none; }
+  .discipline-card, .discipline-card > a, .discipline-image { height: 155px !important; min-height: 155px !important; }
+  .discipline-card > a { grid-template-columns: 112px 1fr; }
+  .discipline-copy { padding: 16px; }
+  .discipline-copy h3 { font-size: 26px; }
+  .discipline-copy p { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
-
-@media (min-width: 701px) {
-  .wordmark { width: 235px; height: 94px; display: block; background: transparent; }
-  .wordmark img { width: 100%; height: 100%; display: block; object-fit: contain; }
 }
