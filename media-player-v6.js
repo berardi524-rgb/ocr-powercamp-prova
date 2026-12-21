@@ -1,5 +1,13 @@
 const CONSENT_KEY = "ocrPowerCampConsentV1";
 
+document.addEventListener("contextmenu", (event) => {
+  if (event.target.closest("img, video")) event.preventDefault();
+});
+
+document.addEventListener("dragstart", (event) => {
+  if (event.target.closest("img, video")) event.preventDefault();
+});
+
 const menuButton = document.querySelector(".menu-toggle");
 const siteMenu = document.querySelector(".site-menu");
 const menuLinks = siteMenu.querySelectorAll("a");
@@ -75,6 +83,7 @@ function enableOptionalMedia() {
 function setLocalImage(image, path, alt) {
   image.src = path;
   image.alt = alt;
+  image.draggable = false;
   image.hidden = false;
   image.removeAttribute("data-external-src");
 }
@@ -87,7 +96,7 @@ function addMediaSlide(track, kind, path, label) {
   if (kind === "video") {
     const video = document.createElement("video");
     const source = document.createElement("source");
-    video.controls = true;
+    video.controls = false;
     video.playsInline = true;
     video.muted = true;
     video.autoplay = true;
@@ -436,9 +445,7 @@ document.querySelectorAll(".panel-close").forEach((button) => {
           currentSlide = (currentSlide + 1) % slides.length;
           showSlide(currentSlide);
         };
-        video.play().catch(() => {
-          video.controls = true;
-        });
+        video.play().catch(() => {});
       }
     });
     schedulePhotoAdvance();
