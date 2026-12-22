@@ -90,8 +90,7 @@ function setLocalImage(image, path, alt) {
 
 function addMediaSlide(track, kind, path, label) {
   const figure = document.createElement("figure");
-  const caption = document.createElement("figcaption");
-  caption.textContent = label;
+  figure.setAttribute("aria-label", label);
 
   if (kind === "video") {
     const video = document.createElement("video");
@@ -108,11 +107,11 @@ function addMediaSlide(track, kind, path, label) {
     else source.type = "video/mp4";
     video.append(source);
     figure.classList.add("media-video");
-    figure.append(video, caption);
+    figure.append(video);
   } else {
     const image = document.createElement("img");
-    setLocalImage(image, path, label);
-    figure.append(image, caption);
+    setLocalImage(image, path, "A.S.D. OCR Power-Camp");
+    figure.append(image);
   }
 
   track.append(figure);
@@ -214,10 +213,8 @@ async function setupLocalMedia() {
     const figure = document.createElement("figure");
     figure.className = `gallery-card ${index % 2 ? "card-wide" : "card-tall"}`;
     const image = document.createElement("img");
-    setLocalImage(image, imagePath(section, file), `${section.toUpperCase()} foto ${index + 1}`);
-    const caption = document.createElement("figcaption");
-    caption.textContent = `${section.replace("-", " ").toUpperCase()} · FOTO ${String(index + 1).padStart(2, "0")}`;
-    figure.append(image, caption);
+    setLocalImage(image, imagePath(section, file), "A.S.D. OCR Power-Camp");
+    figure.append(image);
     galleryTrack?.append(figure);
   });
   const gallery = document.querySelector(".gallery");
