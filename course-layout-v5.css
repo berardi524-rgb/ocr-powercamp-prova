@@ -29,7 +29,7 @@ img[hidden] { display: none !important; }
 .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(8px) rotate(45deg); }
 .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-8px) rotate(-45deg); }
-.wordmark { position: relative; width: 300px !important; height: 120px !important; display: block !important; background: transparent !important; overflow: visible !important; }
+.wordmark { position: relative; width: 300px !important; height: 130px !important; display: block !important; background: transparent !important; overflow: visible !important; }
 .wordmark img { width: 100% !important; height: 100% !important; display: block !important; object-fit: contain !important; }
 .wordmark-main { display: block; color: var(--red); font: 64px/.74 var(--brush); letter-spacing: 0; transform: skew(-9deg); }
 .wordmark-main { font-size: 52px; }
@@ -223,7 +223,7 @@ img[hidden] { display: none !important; }
 @media (max-width: 700px) {
   .topbar { height: 126px; padding: 0 5%; }
   .topbar { grid-template-columns: 46px 1fr 46px; }
-  .wordmark { width: 210px !important; height: 84px !important; }
+  .wordmark { width: 210px !important; height: 115px !important; }
   .topbar-cta { font-size: 0; }
   .topbar-cta span { font-size: 23px; }
   .site-menu { padding: 100px 8%; }
