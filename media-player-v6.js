@@ -102,7 +102,10 @@ function addMediaSlide(track, kind, path, label) {
     video.autoplay = true;
     video.preload = "none";
     source.src = path;
-    source.type = path.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4";
+    const lowerPath = path.toLowerCase();
+    if (lowerPath.endsWith(".webm")) source.type = "video/webm";
+    else if (lowerPath.endsWith(".mov")) source.type = "video/quicktime";
+    else source.type = "video/mp4";
     video.append(source);
     figure.classList.add("media-video");
     figure.append(video, caption);
@@ -155,7 +158,7 @@ async function setupLocalMedia() {
 
   if (mediaTree) {
     const imageExtensions = new Set(["jpg", "jpeg", "png", "webp"]);
-    const videoExtensions = new Set(["mp4", "webm", "m4v"]);
+    const videoExtensions = new Set(["mp4", "webm", "m4v", "mov"]);
     mediaTree.forEach((entry) => {
       if (entry.type !== "blob") return;
       const match = entry.path.match(/^assets\/media\/([^/]+)\/(foto|video)\/([^/]+)$/i);
