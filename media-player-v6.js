@@ -241,12 +241,13 @@ async function setupLocalMedia() {
     const track = document.querySelector(`#panel-${discipline} .panel-media-track`);
     if (!track) return;
     track.replaceChildren();
+        videos.forEach((file, index) => {
+      addMediaSlide(track, "video", mediaPath(discipline, "video", file), `${discipline.toUpperCase()} VIDEO ${index + 1}`);
+    });
     photos.forEach((file, index) => {
       addMediaSlide(track, "photo", imagePath(discipline, file), `${discipline.toUpperCase()} FOTO ${index + 1}`);
     });
-    videos.forEach((file, index) => {
-      addMediaSlide(track, "video", mediaPath(discipline, "video", file), `${discipline.toUpperCase()} VIDEO ${index + 1}`);
-    });
+
 
     const mediaBlock = track.closest(".panel-media");
     if (mediaBlock) mediaBlock.hidden = !track.childElementCount;
