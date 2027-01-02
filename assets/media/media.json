@@ -1,10 +1,10 @@
 {
   "copertina": { "foto": ["PHOTO-2026-12-20-16-29-49.jpg"], "video": [] },
   "chi-siamo": { "foto": [], "video": [] },
-  "ocr": { "foto": ["01.jpg"], "video": ["OCR.mp4"] },
+  "ocr": { "foto": ["01.jpg"], "video": ["01.mp4","02.mp4"] },
   "od": { "foto": ["01.jpg", "02.jpg"], "video": ["01.mp4", "02.mp4"] },
   "kids": { "foto": ["01.jpg", "02.jpg", "03.jpg", "04.jpg"], "video": ["OCR_KIDS.mp4", "OCR_KIDS1.mp4", "OCR_KIDS2.mp4"] },
-  "circolo": { "foto": ["01.jpg"], "video": [] },
+  "circolo": { "foto": ["01.jpeg","02.jpg","03.jpg"], "video": ["01.mp4","02.mp4"] },
   "altro": { "foto": [], "video": [] },
   "eventi": { "foto": [], "video": [] },
   "partner": { "foto": ["01.jpeg", "02.jpg", "03.PNG"], "video": [] },
